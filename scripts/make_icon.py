@@ -23,10 +23,10 @@ def rounded_rect(x0, y0, x1, y1, rad, color):
                 set_px(x, y, *color)
 
 
-# Purple gradient background
+# Deep navy-to-purple gradient (matches site theme #1f2a44)
 for y in range(S):
     t = y / S
-    r, g, b = int(88 + 60 * t), int(40 + 20 * t), int(180 - 40 * t)
+    r, g, b = int(31 + 57 * t), int(42 + 10 * t), int(68 + 112 * t)
     for x in range(S):
         set_px(x, y, r, g, b)
 
@@ -35,8 +35,22 @@ rounded_rect(212, 300, 520, 430, 50, (255, 183, 71))
 rounded_rect(212, 360, 812, 760, 60, (255, 209, 102))
 rounded_rect(212, 420, 812, 760, 60, (255, 224, 138))
 
+# Magic wand (diagonal) over the folder
+for i in range(420):
+    cx, cy = 300 + i, 820 - i
+    for dx in range(-16, 17):
+        for dy in range(-16, 17):
+            if dx*dx + dy*dy <= 256:
+                set_px(cx + dx, cy + dy, 90, 55, 35)
+for i in range(90):
+    cx, cy = 640 + i, 480 - i
+    for dx in range(-18, 19):
+        for dy in range(-18, 19):
+            if dx*dx + dy*dy <= 324:
+                set_px(cx + dx, cy + dy, 255, 255, 255)
+
 # Sparkles (diamonds)
-for cx, cy, rad in [(760, 240, 70), (250, 220, 45), (850, 430, 40)]:
+for cx, cy, rad in [(760, 240, 80), (250, 220, 50), (850, 430, 45), (730, 360, 60)]:
     for y in range(cy - rad, cy + rad):
         for x in range(cx - rad, cx + rad):
             if abs(x - cx) + abs(y - cy) <= rad // 2 or (
