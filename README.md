@@ -1,1 +1,8 @@
-# magical-files-ios
+# Magical Files iOS
+
+تطبيق iOS بسيط (WKWebView) يغلّف موقع https://magical-files.netlify.app
+لاستخدامه داخل LiveContainer. يُبنى IPA غير موقّع عبر GitHub Actions
+ويُنشر في إصدار `latest`.
+
+A minimal WKWebView iOS wrapper for https://magical-files.netlify.app,
+built unsigned via GitHub Actions for use in LiveContainer.

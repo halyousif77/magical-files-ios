@@ -1,0 +1,33 @@
+name: MagicalFiles
+options:
+  bundleIdPrefix: com.halyousif77
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  MagicalFiles:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Resources
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Magical Files
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSPhotoLibraryUsageDescription: لاختيار ملفات وصور لرفعها
+        NSCameraUsageDescription: لالتقاط صورة لرفعها
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.halyousif77.magicalfiles
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
