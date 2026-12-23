@@ -1,0 +1,50 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate icon and project
+        run: |
+          python3 scripts/make_icon.py
+          xcodegen generate
+
+      - name: Build unsigned app
+        run: |
+          xcodebuild -project MagicalFiles.xcodeproj \
+            -scheme MagicalFiles \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/MagicalFiles.app Payload/
+          zip -r MagicalFiles.ipa Payload
+          ls -lh MagicalFiles.ipa
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Magical Files IPA
+          files: MagicalFiles.ipa
+          make_latest: true
