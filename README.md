@@ -8,3 +8,5 @@ A minimal WKWebView iOS wrapper for https://magical-files.netlify.app,
 built unsigned via GitHub Actions for use in LiveContainer.
 
 <!-- build retrigger 2 2026-12-23 -->
+
+<!-- build trigger 2026-12-23 05:03 -->
