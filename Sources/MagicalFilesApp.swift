@@ -60,14 +60,20 @@ struct WebView: UIViewRepresentable {
           var style = document.createElement('style');
           style.textContent = `\(css)`;
           document.head.appendChild(style);
+          var noteText = 'إشعارات التطبيق مفعّلة من داخل التطبيق نفسه، وتصلك عند رفع أي ملف جديد.';
           function fixPush() {
             var btn = document.getElementById('pushBtn');
             var note = document.getElementById('pushNote');
-            if (btn) btn.style.display = 'none';
-            if (note) note.textContent = 'إشعارات التطبيق مفعّلة من داخل التطبيق نفسه، وتصلك عند رفع أي ملف جديد.';
+            if (btn && btn.style.display !== 'none') btn.style.display = 'none';
+            if (note && note.textContent !== noteText) note.textContent = noteText;
           }
           fixPush();
-          new MutationObserver(fixPush).observe(document.body, {childList: true, subtree: true});
+          var pending = false;
+          new MutationObserver(function() {
+            if (pending) return;
+            pending = true;
+            setTimeout(function() { pending = false; fixPush(); }, 500);
+          }).observe(document.body, {childList: true, subtree: true});
         })();
         """
         let script = WKUserScript(source: js, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
