@@ -13,3 +13,5 @@ built unsigned via GitHub Actions for use in LiveContainer.
 <!-- build trigger 2026-12-23 05:21 -->
 
 <!-- build retrigger 2026-12-23 05:57 white-screen fix -->
+
+<!-- build retrigger 2026-12-23 06:13 white-screen fix -->
