@@ -23,6 +23,10 @@ targets:
           - UIInterfaceOrientationLandscapeRight
         NSPhotoLibraryUsageDescription: لاختيار ملفات وصور لرفعها
         NSCameraUsageDescription: لالتقاط صورة لرفعها
+        UIBackgroundModes:
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.halyousif77.magicalfiles.refresh
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.halyousif77.magicalfiles
